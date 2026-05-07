@@ -1,0 +1,154 @@
+/* ===== BÁO CÁO CÔNG NỢ MUA HÀNG ===== */
+
+/* Layout */
+.pr-wrap { display:flex; gap:0; min-height:calc(100vh - 120px); }
+
+.pr-sidebar {
+  width: 240px; min-width:220px;
+  background: #fff;
+  border-right: 1px solid #e3e9ef;
+  padding: 0;
+  flex-shrink: 0;
+}
+.pr-sidebar-title {
+  padding: 16px 18px 12px;
+  font-weight: 700; font-size: 13px;
+  color: #4a5568; letter-spacing: .3px;
+  border-bottom: 1px solid #e3e9ef;
+  display: flex; align-items: center; gap: 8px;
+}
+.pr-menu-item {
+  padding: 11px 18px;
+  font-size: 13px; color: #495057;
+  cursor: pointer; display: flex; align-items: center; gap: 10px;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+.pr-menu-item:hover { background: #f5f7fa; color: #2c3e50; }
+.pr-menu-item.active {
+  background: #eef2ff;
+  color: #4a89dc;
+  font-weight: 600;
+  border-left-color: #4a89dc;
+}
+.pr-menu-item i { width: 16px; text-align:center; }
+
+.pr-main { flex: 1; padding: 20px; overflow-x: auto; background: #f7f9fc; }
+
+/* Report container */
+.pr-report { max-width: 1300px; }
+
+.pr-report-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 18px;
+}
+.pr-report-title {
+  font-size: 18px; font-weight: 700; color: #2c3e50;
+}
+.pr-report-date { font-size: 12px; color: #6c757d; margin-top: 4px; }
+
+.pr-print-btn {
+  padding: 7px 16px; background: #fff; border: 1px solid #c5d0db;
+  border-radius: 6px; cursor: pointer; font-size: 13px; color: #495057;
+  display: flex; align-items: center; gap: 6px;
+}
+.pr-print-btn:hover { background: #f0f4f9; }
+
+/* KPI boxes */
+.pr-kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px; margin-bottom: 18px;
+}
+.pr-kpi {
+  background: #fff; border-radius: 10px;
+  border: 1px solid #e3e9ef;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  transition: box-shadow .15s;
+}
+.pr-kpi:hover { box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.pr-kpi-alert {
+  border-color: #f5c6cb; background: #fff5f5;
+  animation: pulse-alert 2s infinite;
+}
+@keyframes pulse-alert {
+  0%,100% { box-shadow: 0 0 0 0 rgba(231,76,60,.1); }
+  50% { box-shadow: 0 0 0 6px rgba(231,76,60,.0); }
+}
+.pr-kpi-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.pr-kpi-label { font-size: 11px; color: #6c757d; font-weight: 500; }
+.pr-kpi-value { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+/* Toolbar */
+.pr-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; flex-wrap: wrap;
+}
+.pr-filter-tabs { display: flex; gap: 4px; }
+.pr-ftab {
+  padding: 6px 14px; border: 1px solid #c5d0db;
+  border-radius: 20px; background: #fff; cursor: pointer;
+  font-size: 12px; color: #495057; transition: all .15s;
+}
+.pr-ftab:hover { background: #f0f4f9; }
+.pr-ftab.active { background: #4a89dc; color: #fff; border-color: #4a89dc; font-weight: 600; }
+.pr-export-btn {
+  margin-left: auto; padding: 7px 16px;
+  background: #27ae60; color: #fff; border: none;
+  border-radius: 6px; cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; gap: 6px;
+}
+.pr-export-btn:hover { background: #219150; }
+
+/* Table */
+.pr-table-wrap {
+  background: #fff; border-radius: 10px;
+  border: 1px solid #e3e9ef; overflow: auto;
+}
+.pr-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.pr-table thead tr {
+  background: #f8f9fa;
+  border-bottom: 2px solid #e3e9ef;
+}
+.pr-table th {
+  padding: 10px 12px; text-align: left;
+  font-weight: 600; color: #495057; white-space: nowrap;
+}
+.pr-table th.num, .pr-table td.num { text-align: right; }
+.pr-table td {
+  padding: 9px 12px; border-bottom: 1px solid #f0f0f0;
+  color: #2c3e50;
+}
+.pr-table tbody tr:hover { background: #f8fbff; }
+.pr-table tfoot td {
+  padding: 10px 12px; background: #f8f9fa;
+  border-top: 2px solid #e3e9ef; font-weight: 600;
+}
+.fw7 { font-weight: 700; }
+
+/* Alert rows */
+.row-alert { background: #fff5f5 !important; }
+.row-alert:hover { background: #ffe8e8 !important; }
+.row-warn  { background: #fffbf0 !important; }
+.row-warn:hover  { background: #fff3cc !important; }
+
+/* Han badges */
+.han-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600;
+  white-space: nowrap;
+}
+.han-qua-han { background: #fde8e8; color: #c0392b; }
+.han-hom-nay { background: #fef3cd; color: #856404; }
+.han-sap-den { background: #fff3cd; color: #e67e22; }
+.han-ok      { background: #d4edda; color: #155724; }
+
+.pr-empty {
+  text-align: center; padding: 50px; color: #adb5bd; font-size: 14px;
+}

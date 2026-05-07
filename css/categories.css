@@ -1,0 +1,84 @@
+/* ===== DANH MỤC MODULE ===== */
+/* Copy đoạn này dán vào cuối file css/style.css */
+
+.dm-wrap { padding: 4px 0; }
+.dm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.dm-group {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s;
+}
+.dm-group:hover { box-shadow: var(--shadow); }
+.dm-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-light);
+  background: #fafbfc;
+}
+.dm-group-icon { font-size: 16px; }
+.dm-icon-blue   { color: #1e5fa8; }
+.dm-icon-green  { color: #27ae60; }
+.dm-icon-purple { color: #8e44ad; }
+.dm-icon-orange { color: #e67e22; }
+.dm-icon-teal   { color: #16a085; }
+.dm-icon-red    { color: #e74c3c; }
+.dm-icon-gray   { color: #7f8c8d; }
+.dm-items {
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+}
+.dm-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: #1e5fa8;
+  transition: background .12s;
+  border-left: 3px solid transparent;
+}
+.dm-item:hover {
+  background: #f0f5ff;
+  border-left-color: #1e5fa8;
+  color: #174d8e;
+}
+.dm-dot { font-size: 5px; color: #aab; flex-shrink: 0; }
+
+/* List page */
+.dm-list-wrap { padding: 0; overflow: hidden; }
+.dm-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dm-list-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .dm-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .dm-grid { grid-template-columns: 1fr; }
+}
